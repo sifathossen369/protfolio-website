@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import {
   ArrowUpRight,
   Check,
@@ -35,17 +35,29 @@ import { MagneticButton } from './components/MagneticButton';
 import { ScrollRevealHeading } from './components/ScrollRevealText';
 import { ProjectPreviewCanvas } from './components/ProjectPreviewCanvas';
 import { RagPipelineSimulator } from './components/RagPipelineSimulator';
+import { SpotlightCard } from './components/ui/SpotlightCard';
+import { BorderBeam } from './components/ui/BorderBeam';
+import { SkillsMarquee } from './components/ui/SkillsMarquee';
 
 const LazyHero3DAccent = lazy(() =>
   import('./components/Hero3DAccent').then((m) => ({ default: m.Hero3DAccent }))
 );
 
-type PaletteId = 'olive' | 'coral' | 'slate';
+type PaletteId = 'obsidian' | 'daylight' | 'olive';
 
 const PALETTES: Array<{ id: PaletteId; label: string; dot: string; secondary: string }> = [
-  { id: 'olive', label: 'Olive Stone', dot: '#445A32', secondary: '#C4A46A' },
-  { id: 'coral', label: 'Cream Coral', dot: '#D9481E', secondary: '#4F46E5' },
-  { id: 'slate', label: 'Midnight Teal', dot: '#2DD4BF', secondary: '#94A3B8' },
+  { id: 'obsidian', label: 'Obsidian Emerald', dot: '#34D399', secondary: '#60A5FA' },
+  { id: 'daylight', label: 'Pure Daylight', dot: '#4F46E5', secondary: '#06B6D4' },
+  { id: 'olive', label: 'Warm Stone Olive', dot: '#445A32', secondary: '#C4A46A' },
+];
+
+const ALL_SKILLS_ROW_1 = [
+  'Python', 'LangGraph', 'LangChain', 'RAG', 'CrewAI',
+  'PyTorch', 'TensorFlow', 'Scikit-learn', 'React', 'JavaScript',
+];
+const ALL_SKILLS_ROW_2 = [
+  'Langflow', 'Pandas', 'NumPy', 'HTML', 'CSS',
+  'Git', 'GitHub', 'VS Code', 'FDE (In Progress)',
 ];
 
 const NAV_LINKS = [
@@ -65,15 +77,21 @@ const SKILL_GROUPS = [
 
 export default function App() {
   const [palette, setPalette] = useState<PaletteId>(() => {
-    if (typeof window === 'undefined') return 'olive';
-    const saved = window.localStorage.getItem('sifat_editorial_palette');
-    if (saved === 'coral' || saved === 'slate' || saved === 'olive') return saved;
-    return 'olive';
+    if (typeof window === 'undefined') return 'obsidian';
+    const saved = window.localStorage.getItem('sifat_v3_palette');
+    if (saved === 'obsidian' || saved === 'daylight' || saved === 'olive') return saved;
+    return 'obsidian';
   });
   const [activeNav, setActiveNav] = useState('about');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast((cur) => (cur === msg ? null : cur)), 2400);
+  }, []);
 
   const [form, setForm] = useState<ContactInquiryInput>({
     name: '',
@@ -96,7 +114,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', palette);
-    window.localStorage.setItem('sifat_editorial_palette', palette);
+    window.localStorage.setItem('sifat_v3_palette', palette);
   }, [palette]);
 
   useEffect(() => {
@@ -167,6 +185,7 @@ export default function App() {
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText(DEFAULT_PROFILE.email).catch(() => {});
     setCopiedEmail(true);
+    showToast(`Copied ${DEFAULT_PROFILE.email}`);
     window.setTimeout(() => setCopiedEmail(false), 1800);
   };
 
@@ -195,6 +214,7 @@ export default function App() {
         }
       );
       setSentState(res.ok ? 'sent' : 'handoff');
+      if (res.ok) showToast('Message sent successfully!');
     } catch {
       setSentState('handoff');
     }
@@ -288,18 +308,24 @@ export default function App() {
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1220px] px-5 sm:px-8">
+        <main className="relative mx-auto max-w-[1220px] px-5 sm:px-8">
+          {/* Subtle architectural hairline grid fading behind hero */}
+          <div
+            aria-hidden="true"
+            className="linear-grid-mask pointer-events-none fixed inset-x-0 top-0 -z-0 h-[680px] opacity-60"
+          />
+
           {/* ==============================================================
-              00 · SEAMLESS EDITORIAL HERO + REAL THREE.JS 3D SCULPTURE
-              Portrait blends directly into the page canvas (no frame/box)
+              00 · FLAGSHIP OBSIDIAN HERO + THREE.JS 3D SCULPTURE
+              Seamless cutout portrait emerging directly from canvas (no frame)
               ============================================================== */}
           <section
             ref={heroRef}
             id="home"
             className="relative grid grid-cols-1 items-end gap-8 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-6"
           >
-            {/* Subtle interactive 3D geometric WebGL accent orbiting behind portrait */}
-            <div className="pointer-events-none absolute right-0 top-0 h-[380px] w-[380px] opacity-65 sm:h-[480px] sm:w-[480px] lg:-right-12 lg:-top-6 lg:h-[580px] lg:w-[580px]">
+            {/* Interactive 3D geometric WebGL accent orbiting behind portrait */}
+            <div className="pointer-events-none absolute right-0 top-0 h-[380px] w-[380px] opacity-75 sm:h-[480px] sm:w-[480px] lg:-right-12 lg:-top-6 lg:h-[580px] lg:w-[580px]">
               <Suspense fallback={null}>
                 <LazyHero3DAccent
                   accentHex={activePaletteObj.dot}
@@ -308,12 +334,12 @@ export default function App() {
               </Suspense>
             </div>
 
-            {/* Soft atmospheric radial glow behind portrait to anchor depth */}
+            {/* Atmospheric radial aura behind portrait */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-[6%] h-[340px] w-[340px] rounded-full opacity-35 blur-3xl sm:h-[420px] sm:w-[420px] lg:h-[480px] lg:w-[480px]"
+              className="pointer-events-none absolute bottom-0 right-[6%] h-[360px] w-[360px] rounded-full opacity-40 blur-3xl sm:h-[440px] sm:w-[440px] lg:h-[500px] lg:w-[500px]"
               style={{
-                background: `radial-gradient(circle, ${activePaletteObj.dot}44 0%, transparent 72%)`,
+                background: `radial-gradient(circle, ${activePaletteObj.dot}3d 0%, transparent 72%)`,
               }}
             />
 
@@ -323,43 +349,46 @@ export default function App() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 space-y-5 pb-10 lg:col-span-6 lg:pb-16"
+              className="relative z-10 space-y-6 pb-10 lg:col-span-6 lg:pb-16"
             >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="editorial-strip font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Web &amp; AI Developer
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
                 </span>
-                <span className="editorial-strip font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-                  Team Leader · Team Zulfikar
+                <span className="font-mono text-[11px] font-medium text-[var(--muted)]">
+                  Web &amp; AI Developer · <span className="text-[var(--fg)]">Team Zulfikar</span>
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(3.2rem,6.6vw,5.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--accent)]">
-                <span className="editorial-strip">Md Sifat</span>
+              <h1 className="font-display text-[clamp(3.3rem,6.9vw,5.6rem)] font-bold leading-[1.01] tracking-[-0.045em] text-[var(--fg)]">
+                Md Sifat
                 <br />
-                <span className="editorial-strip mt-1.5">Hossen</span>
+                <span className="text-gradient">Hossen</span>
               </h1>
 
-              <div className="max-w-lg space-y-1.5 pt-1 text-[15px] leading-relaxed text-[var(--muted)]">
+              <div className="max-w-lg space-y-2 text-[15px] leading-relaxed text-[var(--muted)]">
                 <p>
-                  <span className="editorial-strip">AI Agents, Machine Learning &amp; Modern Web Engineering</span>
+                  Building autonomous <span className="font-medium text-[var(--fg)]">AI Agents</span>,{' '}
+                  <span className="font-medium text-[var(--fg)]">Machine Learning</span> pipelines &amp;
+                  modern web systems — aspiring Forward Deployed Engineer (FDE).
                 </p>
                 <p className="font-mono text-xs text-[var(--subtle)]">
-                  <span className="editorial-strip">&ldquo;First, solve the problem. Then, write the code.&rdquo;</span>
+                  &ldquo;First, solve the problem. Then, write the code.&rdquo;
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticButton
                   onClick={() => navigateTo('projects')}
-                  className="gap-1.5 rounded-md bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-fg)] hover:opacity-90"
+                  className="gap-1.5 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-semibold text-[var(--accent-fg)] shadow-lg shadow-[var(--accent)]/20 hover:opacity-95"
                 >
                   <span>View Projects</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </MagneticButton>
                 <MagneticButton
                   onClick={handleDownloadSummary}
-                  className="gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--fg)] hover:border-[var(--accent)]"
+                  className="gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-2.5 font-mono text-xs font-medium text-[var(--fg)] backdrop-blur-sm hover:border-[var(--accent)]/60"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Resume Brief</span>
@@ -395,7 +424,7 @@ export default function App() {
               transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 flex items-end justify-center lg:col-span-6 lg:justify-end"
             >
-              <div className="relative -mt-12 w-full max-w-[440px] sm:-mt-16 sm:max-w-[470px] lg:-mt-24 lg:max-w-[510px]">
+              <div className="relative -mt-12 w-full max-w-[440px] sm:-mt-16 sm:max-w-[470px] lg:-mt-24 lg:max-w-[515px]">
                 <img
                   src="/images/sifat-portrait-cutout.webp"
                   alt="Md Sifat Hossen"
@@ -406,23 +435,24 @@ export default function App() {
                     maskImage:
                       'linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)',
                     filter:
-                      palette === 'slate'
-                        ? 'grayscale(18%) contrast(1.06) brightness(0.96) drop-shadow(0 22px 44px rgba(0,0,0,0.45))'
-                        : 'contrast(1.04) saturate(0.94) drop-shadow(0 20px 42px rgba(30,34,27,0.16))',
+                      palette === 'obsidian'
+                        ? 'grayscale(15%) contrast(1.07) brightness(0.97) drop-shadow(0 24px 48px rgba(0,0,0,0.65))'
+                        : 'contrast(1.04) saturate(0.95) drop-shadow(0 20px 42px rgba(30,34,27,0.16))',
                   }}
                 />
               </div>
             </motion.div>
           </section>
 
-          {/* Compact Open Key Metrics Strip (replaces boxed browser card stats) */}
+          {/* Key Metrics Strip with Magic UI Animated Border Beam */}
           <motion.section
             aria-label="Key verified metrics"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
-            className="relative z-20 -mt-3 mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 px-6 py-5 backdrop-blur-sm sm:grid-cols-4 sm:gap-6 sm:px-8"
+            className="relative z-20 -mt-3 mb-6 grid grid-cols-2 gap-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/92 px-6 py-5 backdrop-blur-md sm:grid-cols-4 sm:gap-6 sm:px-8"
           >
+            <BorderBeam duration={9} />
             <div>
               <p className="font-display text-xl font-bold tracking-tight text-[var(--accent)]">75 Tests</p>
               <p className="font-mono text-[11px] text-[var(--subtle)]">CivicAudit AI CI</p>
@@ -441,6 +471,12 @@ export default function App() {
             </div>
           </motion.section>
 
+          {/* Infinite Dual-Row Skills Marquee (Magic UI Style) */}
+          <section aria-label="Skills ticker" className="relative z-10 mb-8 space-y-1">
+            <SkillsMarquee items={ALL_SKILLS_ROW_1} speedSeconds={26} />
+            <SkillsMarquee items={ALL_SKILLS_ROW_2} reverse speedSeconds={30} />
+          </section>
+
           {/* ==============================================================
               01 · ABOUT
               ============================================================== */}
@@ -450,9 +486,9 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55 }}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-11"
             >
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <SpotlightCard className="p-8 sm:p-11">
+                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div className="space-y-3 lg:col-span-4">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
                     01 · About
@@ -484,7 +520,8 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-              </div>
+                </div>
+              </SpotlightCard>
             </motion.div>
           </section>
 
@@ -631,26 +668,27 @@ export default function App() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-7 transition-shadow hover:shadow-lg"
                 >
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-bold text-[var(--fg)]">
-                      {group.title}
-                    </h3>
-                    <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                      {group.index}
-                    </span>
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-md border border-[var(--border)] bg-[var(--bg-soft)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      >
-                        {skill}
+                  <SpotlightCard className="h-full p-7">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display text-lg font-bold text-[var(--fg)]">
+                        {group.title}
+                      </h3>
+                      <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                        {group.index}
                       </span>
-                    ))}
-                  </div>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {group.items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-md border border-[var(--border)] bg-[var(--bg-soft)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
                 </motion.div>
               ))}
             </div>
@@ -674,7 +712,10 @@ export default function App() {
                 Try any scenario to trace stateful query routing, retrieval grading, and fallback edges.
               </p>
             </div>
-            <RagPipelineSimulator />
+            <div className="relative overflow-hidden rounded-2xl border border-[var(--border)]">
+              <BorderBeam duration={11} />
+              <RagPipelineSimulator />
+            </div>
           </section>
 
           {/* ==============================================================
@@ -965,6 +1006,22 @@ export default function App() {
             </motion.div>
           </div>
         )}
+        {/* Sleek Toast Notification */}
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.96 }}
+              className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--fg)] shadow-2xl"
+            >
+              <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>{toast}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

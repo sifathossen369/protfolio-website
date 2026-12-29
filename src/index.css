@@ -7,61 +7,65 @@
 }
 
 /* =========================================================================
-   Theme 1 (Default): Organic Warm Stone & Deep Forest Olive
+   Theme 1 (Default): Executive Obsidian Black & Electric Emerald
+   Inspired by Linear, Vercel, Cursor & Raycast
    ========================================================================= */
 :root,
+[data-theme="obsidian"] {
+  --bg: #09090B;
+  --bg-soft: #111114;
+  --surface: #131317;
+  --accent: #34D399;
+  --accent-2: #60A5FA;
+  --accent-dark: #0E1513;
+  --accent-fg: #05140E;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --spotlight: rgba(52, 211, 153, 0.11);
+  --fg: #FAFAFA;
+  --muted: #A1A1AA;
+  --subtle: #71717A;
+  --border: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+}
+
+/* =========================================================================
+   Theme 2: Pure Daylight (Crisp Monochrome + Electric Indigo)
+   ========================================================================= */
+[data-theme="daylight"] {
+  --bg: #F7F7F8;
+  --bg-soft: #EFEFF2;
+  --surface: #FFFFFF;
+  --accent: #4F46E5;
+  --accent-2: #06B6D4;
+  --accent-dark: #111116;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --spotlight: rgba(79, 70, 229, 0.08);
+  --fg: #09090B;
+  --muted: #52525B;
+  --subtle: #71717A;
+  --border: rgba(9, 9, 11, 0.1);
+  color-scheme: light;
+}
+
+/* =========================================================================
+   Theme 3: Warm Stone & Deep Forest Olive
+   ========================================================================= */
 [data-theme="olive"] {
   --bg: #E2E0D9;
   --bg-soft: #ECEAE3;
   --surface: #FAFAF7;
-  --sage: #D9E0CC;
   --accent: #445A32;
-  --accent-dark: #2E3E22;
+  --accent-2: #C4A46A;
+  --accent-dark: #25331B;
   --accent-fg: #FAFAF7;
   --accent-soft: #E2E8D8;
+  --spotlight: rgba(68, 90, 50, 0.1);
   --fg: #1E221B;
   --muted: #565C50;
   --subtle: #70766A;
-  --border: rgba(30, 34, 27, 0.11);
+  --border: rgba(30, 34, 27, 0.12);
   color-scheme: light;
-}
-
-/* =========================================================================
-   Theme 2: Warm Editorial Cream & Vibrant Coral
-   ========================================================================= */
-[data-theme="coral"] {
-  --bg: #F6F1EA;
-  --bg-soft: #EFE7DC;
-  --surface: #FFFFFF;
-  --sage: #FFE4D6;
-  --accent: #D9481E;
-  --accent-dark: #9A3412;
-  --accent-fg: #FFFFFF;
-  --accent-soft: #FFF0E5;
-  --fg: #18181B;
-  --muted: #52525B;
-  --subtle: #71717A;
-  --border: rgba(24, 24, 27, 0.1);
-  color-scheme: light;
-}
-
-/* =========================================================================
-   Theme 3: Executive Slate Dark & Mineral Teal
-   ========================================================================= */
-[data-theme="slate"] {
-  --bg: #0B0F10;
-  --bg-soft: #12181A;
-  --surface: #161D1F;
-  --sage: rgba(45, 212, 191, 0.16);
-  --accent: #2DD4BF;
-  --accent-dark: #0D1414;
-  --accent-fg: #071311;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --fg: #F1F5F4;
-  --muted: #9BAEAD;
-  --subtle: #667C7A;
-  --border: rgba(241, 245, 244, 0.1);
-  color-scheme: dark;
 }
 
 @layer base {
@@ -98,18 +102,40 @@
   }
 }
 
-.editorial-strip {
-  display: inline-block;
-  background-color: var(--surface);
-  padding: 0.04em 0.24em 0.08em 0.14em;
-  border-radius: 6px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.olive-shadow {
+  box-shadow: 0 28px 65px -26px rgba(0, 0, 0, 0.45),
+    0 2px 12px -2px rgba(0, 0, 0, 0.18);
 }
 
-.olive-shadow {
-  box-shadow: 0 28px 65px -26px rgba(0, 0, 0, 0.28),
-    0 2px 10px -2px rgba(0, 0, 0, 0.08);
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes border-beam-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 @keyframes scanline-sweep {
@@ -146,6 +172,18 @@
   }
 }
 
+.animate-border-beam {
+  animation: border-beam-spin 8s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 32s linear infinite;
+}
+
 .animate-scanline {
   animation: scanline-sweep 4.4s ease-in-out infinite;
 }
@@ -159,6 +197,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-border-beam,
+  .animate-marquee,
+  .animate-marquee-reverse,
   .animate-scanline,
   .animate-tile-pulse,
   .animate-float-slow {
@@ -170,8 +211,9 @@
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 80% 72% at 50% 40%, #000 35%, transparent 100%);
+  background-size: 48px 48px;
+  Webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 35%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 35%, #000 32%, transparent 100%);
 }
 
 ::-webkit-scrollbar {
@@ -185,7 +227,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--accent);
-  opacity: 0.4;
+  opacity: 0.45;
   border-radius: 9999px;
 }
 
@@ -193,7 +235,7 @@
 .bento-card {
   background: var(--surface) !important;
   border: 1px solid var(--border) !important;
-  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 12px 34px -18px rgba(0, 0, 0, 0.35) !important;
 }
 
 .bg-\[\#070709\],
