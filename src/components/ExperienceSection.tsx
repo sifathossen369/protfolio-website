@@ -119,7 +119,7 @@ export function ExperienceSection({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-3">
             <p className="font-mono text-xs tracking-[0.14em] text-[#D69E52]">
-              04 · ENGINEERING TRAJECTORY
+              05 · ENGINEERING TRAJECTORY
             </p>
             <ScrollRevealHeading
               id="experience-heading"

@@ -210,7 +210,7 @@ export function ContactSection({
       <div className="relative mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="space-y-4">
           <p className="font-mono text-xs tracking-[0.14em] text-[#D69E52]">
-            05 · INITIATE COLLABORATION
+            06 · INITIATE COLLABORATION
           </p>
           <ScrollRevealHeading
             id="contact-heading"
