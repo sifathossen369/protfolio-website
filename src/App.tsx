@@ -290,16 +290,16 @@ export default function App() {
 
         <main className="mx-auto max-w-[1220px] px-5 sm:px-8">
           {/* ==============================================================
-              00 · KOLO KEVIN EDITORIAL HERO + REAL THREE.JS 3D SCULPTURE
-              + 3D PERSPECTIVE TILT BROWSER SHOWCASE CARD
+              00 · SEAMLESS EDITORIAL HERO + REAL THREE.JS 3D SCULPTURE
+              Portrait blends directly into the page canvas (no frame/box)
               ============================================================== */}
           <section
             ref={heroRef}
             id="home"
-            className="relative grid grid-cols-1 items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-10"
+            className="relative grid grid-cols-1 items-end gap-8 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-6"
           >
-            {/* Subtle interactive 3D geometric WebGL accent behind hero */}
-            <div className="pointer-events-none absolute -right-12 -top-10 h-[360px] w-[360px] opacity-65 sm:h-[460px] sm:w-[460px] lg:-right-20 lg:-top-16 lg:h-[540px] lg:w-[540px]">
+            {/* Subtle interactive 3D geometric WebGL accent orbiting behind portrait */}
+            <div className="pointer-events-none absolute right-0 top-0 h-[380px] w-[380px] opacity-65 sm:h-[480px] sm:w-[480px] lg:-right-12 lg:-top-6 lg:h-[580px] lg:w-[580px]">
               <Suspense fallback={null}>
                 <LazyHero3DAccent
                   accentHex={activePaletteObj.dot}
@@ -308,36 +308,44 @@ export default function App() {
               </Suspense>
             </div>
 
+            {/* Soft atmospheric radial glow behind portrait to anchor depth */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 right-[6%] h-[340px] w-[340px] rounded-full opacity-35 blur-3xl sm:h-[420px] sm:w-[420px] lg:h-[480px] lg:w-[480px]"
+              style={{
+                background: `radial-gradient(circle, ${activePaletteObj.dot}44 0%, transparent 72%)`,
+              }}
+            />
+
             {/* Left Editorial Title Column with Scroll Parallax */}
             <motion.div
               style={{ y: titleParallaxY }}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 space-y-6 lg:col-span-5"
+              className="relative z-10 space-y-5 pb-10 lg:col-span-6 lg:pb-16"
             >
-              <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="editorial-strip font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
                   Web &amp; AI Developer
                 </span>
-                <br />
-                <span className="editorial-strip font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Portfolio · 3D Interactive
+                <span className="editorial-strip font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                  Team Leader · Team Zulfikar
                 </span>
               </div>
 
-              <h1 className="font-display text-[clamp(3.1rem,6.2vw,4.9rem)] font-bold leading-[1.06] tracking-[-0.04em] text-[var(--accent)]">
+              <h1 className="font-display text-[clamp(3.2rem,6.6vw,5.4rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--accent)]">
                 <span className="editorial-strip">Md Sifat</span>
                 <br />
                 <span className="editorial-strip mt-1.5">Hossen</span>
               </h1>
 
-              <div className="space-y-1.5 pt-1 text-[15px] leading-snug text-[var(--muted)]">
+              <div className="max-w-lg space-y-1.5 pt-1 text-[15px] leading-relaxed text-[var(--muted)]">
                 <p>
-                  <span className="editorial-strip">AI Agents, Machine Learning</span>
+                  <span className="editorial-strip">AI Agents, Machine Learning &amp; Modern Web Engineering</span>
                 </p>
-                <p>
-                  <span className="editorial-strip">&amp; Modern Web Engineering</span>
+                <p className="font-mono text-xs text-[var(--subtle)]">
+                  <span className="editorial-strip">&ldquo;First, solve the problem. Then, write the code.&rdquo;</span>
                 </p>
               </div>
 
@@ -358,97 +366,80 @@ export default function App() {
                 </MagneticButton>
               </div>
 
-              <div className="flex items-center gap-4 pt-2 text-[var(--muted)]">
-                <a href={DEFAULT_PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-[var(--accent)] transition-colors">
-                  <Github className="h-4 w-4" />
-                </a>
-                <a href={DEFAULT_PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-[var(--accent)] transition-colors">
-                  <Linkedin className="h-4 w-4" />
-                </a>
-                <a href={`mailto:${DEFAULT_PROFILE.email}`} aria-label="Email" className="hover:text-[var(--accent)] transition-colors">
-                  <Mail className="h-4 w-4" />
-                </a>
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hover:text-[var(--accent)] transition-colors">
-                  <MessageSquare className="h-4 w-4" />
-                </a>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
+                <div className="flex items-center gap-4 text-[var(--muted)]">
+                  <a href={DEFAULT_PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-[var(--accent)]">
+                    <Github className="h-4 w-4" />
+                  </a>
+                  <a href={DEFAULT_PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-[var(--accent)]">
+                    <Linkedin className="h-4 w-4" />
+                  </a>
+                  <a href={`mailto:${DEFAULT_PROFILE.email}`} aria-label="Email" className="transition-colors hover:text-[var(--accent)]">
+                    <Mail className="h-4 w-4" />
+                  </a>
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="transition-colors hover:text-[var(--accent)]">
+                    <MessageSquare className="h-4 w-4" />
+                  </a>
+                </div>
+                <span className="font-mono text-[11px] text-[var(--subtle)]">
+                  Dhaka, Bangladesh · UTC+6
+                </span>
               </div>
             </motion.div>
 
-            {/* Right 3D Perspective-Tilt Floating Browser Showcase Card */}
+            {/* Right Seamless Cutout Portrait — ZERO frame, ZERO box, blends into canvas */}
             <motion.div
               style={{ y: cardParallaxY }}
-              initial={{ opacity: 0, y: 26 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 lg:col-span-7"
+              transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 flex items-end justify-center lg:col-span-6 lg:justify-end"
             >
-              <TiltFrame maxDeg={6} className="rounded-2xl">
-                <div className="olive-shadow animate-float-slow overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-                  <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--bg-soft)] px-4 py-2.5">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--border)]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--border)]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[var(--border)]" />
-                      <span className="ml-3 rounded bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--muted)]">
-                        github.com/sifathossen369
-                      </span>
-                    </div>
-                    <span className="rounded bg-[var(--accent)] px-2 py-0.5 font-mono text-[9px] font-semibold text-[var(--accent-fg)]">
-                      Dhaka, BD
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="relative overflow-hidden bg-[#1E221B] sm:col-span-6">
-                      <img
-                        src="/images/sifat-portrait-bw.webp"
-                        alt="Md Sifat Hossen"
-                        className="h-full min-h-[280px] w-full object-cover object-top"
-                      />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                      <p className="absolute bottom-4 left-4 right-4 font-display text-sm font-semibold leading-snug text-white">
-                        &ldquo;First, solve the problem. Then, write the code.&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col justify-between gap-5 p-6 sm:col-span-6">
-                      <div className="space-y-3">
-                        <span className="inline-block rounded bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[10px] font-semibold text-[var(--accent)]">
-                          Team Leader · Team Zulfikar
-                        </span>
-                        <h2 className="font-display text-xl font-bold leading-snug text-[var(--fg)]">
-                          Building grounded AI systems for real-world impact.
-                        </h2>
-                        <p className="text-xs leading-relaxed text-[var(--muted)]">
-                          LangGraph, LangChain, CrewAI, RAG, Machine Learning, and clean
-                          web delivery — aspiring Forward Deployed Engineer (FDE).
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2.5 border-t border-[var(--border)] pt-4">
-                        <div>
-                          <p className="font-display text-base font-bold text-[var(--accent)]">75 Tests</p>
-                          <p className="font-mono text-[10px] text-[var(--subtle)]">CivicAudit AI</p>
-                        </div>
-                        <div>
-                          <p className="font-display text-base font-bold text-[var(--accent)]">64 Districts</p>
-                          <p className="font-mono text-[10px] text-[var(--subtle)]">−73.1% MAE</p>
-                        </div>
-                        <div>
-                          <p className="font-display text-base font-bold text-[var(--accent)]">30,660</p>
-                          <p className="font-mono text-[10px] text-[var(--subtle)]">AgriLoan Rows</p>
-                        </div>
-                        <div>
-                          <p className="font-display text-base font-bold text-[var(--accent)]">19 Skills</p>
-                          <p className="font-mono text-[10px] text-[var(--subtle)]">AI · ML · Web</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </TiltFrame>
+              <div className="relative -mt-12 w-full max-w-[440px] sm:-mt-16 sm:max-w-[470px] lg:-mt-24 lg:max-w-[510px]">
+                <img
+                  src="/images/sifat-portrait-cutout.webp"
+                  alt="Md Sifat Hossen"
+                  className="pointer-events-none mx-auto block w-full select-none object-contain object-bottom transition-[filter] duration-300"
+                  style={{
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)',
+                    maskImage:
+                      'linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%)',
+                    filter:
+                      palette === 'slate'
+                        ? 'grayscale(18%) contrast(1.06) brightness(0.96) drop-shadow(0 22px 44px rgba(0,0,0,0.45))'
+                        : 'contrast(1.04) saturate(0.94) drop-shadow(0 20px 42px rgba(30,34,27,0.16))',
+                  }}
+                />
+              </div>
             </motion.div>
           </section>
+
+          {/* Compact Open Key Metrics Strip (replaces boxed browser card stats) */}
+          <motion.section
+            aria-label="Key verified metrics"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22 }}
+            className="relative z-20 -mt-3 mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 px-6 py-5 backdrop-blur-sm sm:grid-cols-4 sm:gap-6 sm:px-8"
+          >
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-[var(--accent)]">75 Tests</p>
+              <p className="font-mono text-[11px] text-[var(--subtle)]">CivicAudit AI CI</p>
+            </div>
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-[var(--accent)]">64 Districts</p>
+              <p className="font-mono text-[11px] text-[var(--subtle)]">−73.1% Lower MAE</p>
+            </div>
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-[var(--accent)]">30,660</p>
+              <p className="font-mono text-[11px] text-[var(--subtle)]">AgriLoan Observations</p>
+            </div>
+            <div>
+              <p className="font-display text-xl font-bold tracking-tight text-[var(--accent)]">19 Skills</p>
+              <p className="font-mono text-[11px] text-[var(--subtle)]">AI · ML · Web Stack</p>
+            </div>
+          </motion.section>
 
           {/* ==============================================================
               01 · ABOUT
