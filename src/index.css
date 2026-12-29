@@ -6,24 +6,29 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* =========================================================================
+   2026 Colorful Light Mode — Editorial Cream + Harmonious Pastel Blocks
+   Inspired by 2026 Awwwards / Notion / Stripe Press / Figma editorial craft
+   ========================================================================= */
 :root {
-  --bg: #0A0909;
-  --surface: #121010;
-  --surface-elevated: #1A1716;
-  --fg: #F5F2ED;
-  --muted: #A39A94;
-  --subtle: #736A63;
-  --border: rgba(245, 242, 237, 0.09);
-  --border-strong: rgba(240, 100, 59, 0.45);
-  --accent: #F0643B;
-  --accent-bright: #FF8159;
-  --accent-fg: #0B0807;
-  --accent-soft: rgba(240, 100, 59, 0.12);
-  --accent-glow: rgba(240, 100, 59, 0.18);
-  --grid-line: rgba(245, 242, 237, 0.045);
-  --card-top: rgba(24, 21, 20, 0.72);
-  --card-bottom: rgba(14, 12, 12, 0.94);
-  color-scheme: dark;
+  --bg: #FAF8F4;          /* Warm Editorial Cream canvas */
+  --surface: #FFFFFF;     /* Crisp elevated card */
+  --sand: #F2EDE4;        /* Soft neutral sand tint */
+  --fg: #18181B;          /* Rich charcoal ink */
+  --muted: #52525B;       /* Balanced readable body */
+  --subtle: #71717A;      /* Quiet metadata */
+  --border: rgba(24, 24, 27, 0.1);
+
+  /* Signature Multi-Color Editorial Palette */
+  --coral: #D9481E;       /* Primary vibrant warm coral */
+  --peach: #FFF0E5;       /* Soft peach block */
+  --indigo: #4F46E5;      /* Royal tech indigo */
+  --lavender: #EFEBFD;    /* Soft lavender block */
+  --emerald: #047857;     /* Deep emerald */
+  --mint: #E2F5EE;        /* Soft mint block */
+  --sky-ink: #1D4ED8;     /* Cobalt blue */
+  --sky: #E6F2FE;         /* Soft sky blue block */
+  color-scheme: light;
 }
 
 @layer base {
@@ -54,108 +59,51 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--indigo);
     outline-offset: 2px;
   }
 }
 
-::selection {
-  background-color: rgba(240, 100, 59, 0.28);
-  color: #ffffff;
-}
-
-/* Soft subtle animations */
-@keyframes orb-breathe {
+/* Soft subtle floating motion for ambient light orbs */
+@keyframes soft-drift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -10px, 0) scale(1.03);
+    transform: translate3d(0, -10px, 0) scale(1.04);
   }
 }
 
-@keyframes scanline-sweep {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  20%, 80% {
-    opacity: 0.4;
-  }
-  100% {
-    transform: translateY(340%);
-    opacity: 0;
-  }
-}
-
-@keyframes tile-pulse {
-  0%, 100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-.animate-orb-breathe {
-  animation: orb-breathe 8s ease-in-out infinite;
-}
-
-.animate-scanline {
-  animation: scanline-sweep 4.5s ease-in-out infinite;
-}
-
-.animate-tile-pulse {
-  animation: tile-pulse 3.4s ease-in-out infinite;
+.animate-soft-drift {
+  animation: soft-drift 9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-orb-breathe,
-  .animate-scanline,
-  .animate-tile-pulse {
+  .animate-soft-drift {
     animation: none;
   }
 }
 
-.linear-grid-mask {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(ellipse 78% 72% at 50% 35%, #000 30%, transparent 100%);
+/* Subtle tactile light dot backdrop */
+.editorial-dot-bg {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.hero-orb-gradient {
-  background: radial-gradient(
-    circle at 40% 30%,
-    var(--accent-bright) 0%,
-    var(--accent) 36%,
-    rgba(240, 100, 59, 0.14) 72%,
-    transparent 100%
-  );
+/* Crisp light card elevation */
+.light-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(24, 24, 27, 0.09);
+  box-shadow: 0 2px 12px -4px rgba(24, 24, 27, 0.06);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
 }
 
-.hero-portrait-blend {
-  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.38));
-}
-
-.bento-card {
-  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
-  border: 1px solid var(--border);
-}
-
-.bento-card-hover {
-  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.bento-card-hover:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 40px -22px var(--accent-glow);
+.light-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -18px rgba(24, 24, 27, 0.14);
+  border-color: rgba(24, 24, 27, 0.18);
 }
 
 ::-webkit-scrollbar {
@@ -168,68 +116,114 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 242, 237, 0.14);
+  background: rgba(24, 24, 27, 0.16);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--coral);
 }
 
-/* Keep legacy utility classes inside reused subcomponents mapped cleanly to Terracotta */
-.bg-\[\#070709\] {
-  background-color: var(--bg) !important;
+/* Clean light-mode adaptation for RagPipelineSimulator & reused widgets */
+.bento-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(24, 24, 27, 0.1) !important;
+  box-shadow: 0 4px 20px -8px rgba(24, 24, 27, 0.08) !important;
+}
+
+.bg-\[\#070709\],
+.bg-\[\#070709\]\/60,
+.bg-\[\#070709\]\/80 {
+  background-color: #FAF8F4 !important;
 }
 
 .bg-\[\#0B0B0F\],
 .bg-\[\#0E0E12\],
 .bg-\[\#0A0A0D\] {
-  background-color: var(--surface) !important;
+  background-color: #F2EDE4 !important;
 }
 
-.text-\[\#F4F0E8\] {
-  color: var(--fg) !important;
+.text-\[\#F4F0E8\],
+.text-\[\#F4F0E8\]\/90,
+.text-\[\#F4F0E8\]\/85 {
+  color: #18181B !important;
 }
 
 .text-\[\#A29D95\] {
-  color: var(--muted) !important;
+  color: #52525B !important;
 }
 
 .text-\[\#6E6A64\] {
-  color: var(--subtle) !important;
+  color: #71717A !important;
 }
 
 .text-\[\#D69E52\],
 .text-\[\#E6B46C\] {
-  color: var(--accent) !important;
-}
-
-.bg-\[\#D69E52\] {
-  background-color: var(--accent) !important;
-}
-
-.bg-\[\#F4F0E8\] {
-  background-color: var(--fg) !important;
-}
-
-.text-\[\#070709\] {
-  color: var(--bg) !important;
+  color: #4F46E5 !important;
 }
 
 .bg-\[\#D69E52\]\/10,
 .bg-\[\#D69E52\]\/12,
 .bg-\[\#D69E52\]\/15,
 .bg-\[\#D69E52\]\/\[0\.07\] {
-  background-color: var(--accent-soft) !important;
+  background-color: #EFEBFD !important;
 }
 
 .border-\[\#D69E52\],
 .border-\[\#D69E52\]\/35,
 .border-\[\#D69E52\]\/40,
-.border-\[\#D69E52\]\/45,
 .border-\[\#D69E52\]\/50,
-.border-\[\#D69E52\]\/55,
-.border-\[\#D69E52\]\/60,
 .border-\[\#D69E52\]\/65 {
-  border-color: var(--border-strong) !important;
+  border-color: rgba(79, 70, 229, 0.35) !important;
+}
+
+.border-\[\#F4F0E8\]\/10,
+.border-\[\#F4F0E8\]\/12,
+.border-\[\#F4F0E8\]\/15,
+.border-\[\#F4F0E8\]\/\[0\.06\],
+.border-\[\#F4F0E8\]\/\[0\.07\],
+.border-\[\#F4F0E8\]\/\[0\.08\],
+.border-\[\#F4F0E8\]\/\[0\.09\],
+.border-\[\#F4F0E8\]\/\[0\.1\] {
+  border-color: rgba(24, 24, 27, 0.1) !important;
+}
+
+.divide-\[\#F4F0E8\]\/\[0\.08\] > :not(:first-child) {
+  border-color: rgba(24, 24, 27, 0.09) !important;
+}
+
+.bg-emerald-500\/15,
+.bg-emerald-500\/\[0\.06\] {
+  background-color: #E2F5EE !important;
+}
+
+.text-emerald-300,
+.text-emerald-400 {
+  color: #047857 !important;
+}
+
+.border-emerald-400\/35 {
+  border-color: rgba(4, 120, 87, 0.3) !important;
+}
+
+.bg-amber-500\/10,
+.bg-amber-400\/20 {
+  background-color: #FFF0E5 !important;
+}
+
+.text-amber-300,
+.text-amber-400 {
+  color: #C2410C !important;
+}
+
+.border-amber-400\/45 {
+  border-color: rgba(194, 65, 12, 0.35) !important;
+}
+
+.bg-\[\#F4F0E8\] {
+  background-color: #18181B !important;
+}
+
+.text-\[\#070709\] {
+  color: #FFFFFF !important;
 }
