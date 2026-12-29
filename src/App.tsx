@@ -279,25 +279,37 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Seamless Blended Cutout Portrait + Glowing Orb */}
-              <div className="relative z-10 flex items-end justify-center lg:col-span-6 lg:justify-end">
-                <div className="relative flex w-full max-w-[500px] items-end justify-center">
+              {/* Right Executive B&W Studio Portrait with Soft Terracotta Halo */}
+              <div className="relative z-10 flex items-center justify-center pb-10 lg:col-span-6 lg:justify-end lg:pb-16">
+                <div className="relative w-full max-w-[420px]">
                   <motion.div
                     aria-hidden="true"
                     style={{ scale: orbScale }}
-                    className="pointer-events-none absolute top-[6%] left-[12%] aspect-square w-[78%]"
+                    className="pointer-events-none absolute -inset-6 rounded-full opacity-55 blur-3xl"
                   >
                     <div className="hero-orb-gradient animate-orb-breathe h-full w-full rounded-full" />
                   </motion.div>
-                  <motion.img
-                    src="/images/sifat-portrait-cutout.webp"
-                    alt="Md Sifat Hossen"
+                  <motion.div
                     style={{ y: portraitY }}
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.96, y: 18 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="hero-portrait-blend relative z-10 h-auto w-[88%] max-h-[580px] object-contain object-bottom"
-                  />
+                    className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[#0E0E0F] shadow-2xl"
+                  >
+                    <img
+                      src="/images/sifat-portrait-bw.webp"
+                      alt="Md Sifat Hossen"
+                      className="aspect-square w-full object-cover object-top"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.06]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A0909]/80 via-[#0A0909]/20 to-transparent"
+                    />
+                  </motion.div>
                 </div>
               </div>
             </div>

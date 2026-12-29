@@ -89,7 +89,7 @@ export const DEFAULT_PROFILE: ProfileData = {
     'First, solve the problem. Then, write the code. I focus on turning real-world data into intelligent, deployable solutions across Data Science, Computer Vision, NLP, and agentic AI.',
 };
 
-export const DEFAULT_PORTRAIT_IMAGE = '/images/sifat-portrait.webp';
+export const DEFAULT_PORTRAIT_IMAGE = '/images/sifat-portrait-bw.webp';
 export const ABOUT_STUDIO_IMAGE = DEFAULT_PORTRAIT_IMAGE;
 
 export type ProjectCategory = 'All' | 'AI & Agents' | 'Data & ML';
