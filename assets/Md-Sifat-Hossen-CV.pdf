@@ -1,0 +1,82 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4288 >>
+stream
+BT /F2 22 Tf 0.05 g 1 0 0 1 48 790 Tm (Md Sifat Hossen) Tj ET
+BT /F1 9.2 Tf 0.25 g 1 0 0 1 360 790 Tm (Dhaka, Bangladesh | +8801878998648) Tj ET
+BT /F1 10 Tf 0.25 g 1 0 0 1 48 774 Tm (Web & AI Developer | AI Agents & RAG | Aspiring FDE) Tj ET
+BT /F1 9.2 Tf 0.15 g 1 0 0 1 360 774 Tm (github.com/sifathossen369) Tj ET
+BT /F1 9.2 Tf 0.15 g 1 0 0 1 360 761 Tm (linkedin.com/in/md-sifat-hossen-99465b398) Tj ET
+1.4 w 0.1 G 48 749 m 547 749 l S
+BT /F2 9.5 Tf 0.35 g 1 0 0 1 48 727 Tm (PROFILE SUMMARY) Tj ET
+0.6 w 0.85 G 48 721 m 547 721 l S
+BT /F1 9.8 Tf 0.18 g 1 0 0 1 48 706 Tm (Web & AI Developer based in Dhaka, Bangladesh, specializing in building practical AI Agents,) Tj ET
+BT /F1 9.8 Tf 0.18 g 1 0 0 1 48 692 Tm (RAG \(Retrieval-Augmented Generation\) pipelines, Machine Learning models, and responsive web) Tj ET
+BT /F1 9.8 Tf 0.18 g 1 0 0 1 48 678 Tm (applications. Serving as Team Leader at Team Zulfikar while growing toward Forward Deployed) Tj ET
+BT /F1 9.8 Tf 0.18 g 1 0 0 1 48 664 Tm (Engineering \(FDE\).) Tj ET
+BT /F2 9.5 Tf 0.35 g 1 0 0 1 48 640 Tm (TECHNICAL CAPABILITIES) Tj ET
+0.6 w 0.85 G 48 634 m 547 634 l S
+BT /F2 9.8 Tf 0.1 g 1 0 0 1 48 619 Tm (AI Agents & Deep Learning:) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 185 619 Tm (LangGraph, LangChain, CrewAI, Langflow, RAG Systems, TensorFlow, PyTorch, CV, NLP) Tj ET
+BT /F2 9.8 Tf 0.1 g 1 0 0 1 48 604 Tm (Data Science & Python:) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 185 604 Tm (Python, scikit-learn, Pandas, NumPy, Jupyter Notebook, Predictive Modeling) Tj ET
+BT /F2 9.8 Tf 0.1 g 1 0 0 1 48 589 Tm (Web & Engineering:) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 185 589 Tm (HTML5, CSS3, JavaScript, TypeScript, React, REST APIs, Git, GitHub, VS Code) Tj ET
+BT /F2 9.5 Tf 0.35 g 1 0 0 1 48 565 Tm (SELECTED PROJECTS) Tj ET
+0.6 w 0.85 G 48 559 m 547 559 l S
+BT /F2 10.5 Tf 0.06 g 1 0 0 1 48 544 Tm (CivicAudit AI - Public-Procurement Audit Platform) Tj ET
+BT /F1 9 Tf 0.4 g 1 0 0 1 430 544 Tm (2026 | Team Zulfikar) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 530 Tm (- Full-stack AI public-procurement auditing platform with a Python AI backend and) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 517 Tm (JavaScript frontend.) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 504 Tm (- Coordinated feature delivery with 3 merged pull requests and active commits under Team) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 491 Tm (Zulfikar.) Tj ET
+BT /F1 8.8 Tf 0.35 g 1 0 0 1 56 478 Tm (Frontend: github.com/TeamZulfikar/CivicAudit-AI-Frontend  |  Backend: github.com/TeamZulfikar/CivicAudit-AI-Backend) Tj ET
+BT /F2 10.5 Tf 0.06 g 1 0 0 1 48 458 Tm (Dengue Prediction System \(64 Districts\)) Tj ET
+BT /F1 9 Tf 0.4 g 1 0 0 1 430 458 Tm (2026 | Team Zulfikar) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 444 Tm (- Full-stack Dengue outbreak prediction platform covering all 64 districts of) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 431 Tm (Bangladesh.) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 418 Tm (- Separated responsibilities cleanly between a JavaScript web client and Python) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 405 Tm (prediction API server.) Tj ET
+BT /F1 8.8 Tf 0.35 g 1 0 0 1 56 392 Tm (Frontend: github.com/TeamZulfikar/Dengue-prediction-client  |  Backend: github.com/TeamZulfikar/Dengue-prediction-server) Tj ET
+BT /F2 10.5 Tf 0.06 g 1 0 0 1 48 372 Tm (Agri Loan Risk Prediction) Tj ET
+BT /F1 9 Tf 0.4 g 1 0 0 1 430 372 Tm (2026 | @sifathossen369) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 358 Tm (- End-to-end agricultural loan risk prediction model tailored to Bangladesh using Python) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 345 Tm (and scikit-learn.) Tj ET
+BT /F1 8.8 Tf 0.35 g 1 0 0 1 56 332 Tm (Repository: github.com/sifathossen369/agri-loan-risk-prediction) Tj ET
+BT /F2 9.5 Tf 0.35 g 1 0 0 1 48 308 Tm (LEADERSHIP & MILESTONES) Tj ET
+0.6 w 0.85 G 48 302 m 547 302 l S
+BT /F2 10 Tf 0.1 g 1 0 0 1 48 287 Tm (Team Leader - Team Zulfikar \(github.com/TeamZulfikar\)) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 273 Tm (- Leading collaborative AI & ML projects including CivicAudit AI and Dengue Prediction \(64 Districts\).) Tj ET
+BT /F2 10 Tf 0.1 g 1 0 0 1 48 257 Tm (GitHub Contributions & Achievements \(2025 - 2026\)) Tj ET
+BT /F1 9.5 Tf 0.22 g 1 0 0 1 56 243 Tm (- 122 contributions in the last year across repositories; earned Pull Shark and YOLO achievements.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004591 00000 n 
+0000004661 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4736
+%%EOF

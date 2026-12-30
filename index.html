@@ -1,78 +1,515 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Md Sifat Hossen — Web &amp; AI Developer · AI Agents, ML &amp; FDE</title>
-    <meta
-      name="description"
-      content="Portfolio of Md Sifat Hossen — Web & AI Developer from Dhaka, Bangladesh building AI Agents, ML, Deep Learning, RAG, LangGraph, CrewAI, CivicAudit AI & Dengue Forecasting (Team Zulfikar)."
-    />
-    <meta name="author" content="Md Sifat Hossen" />
-    <meta name="theme-color" content="#E2E0D9" />
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sifat Hossen — Web &amp; AI Developer | Aspiring FDE</title>
+  <meta name="description" content="Portfolio of Md Sifat Hossen (@sifathossen369) — Web & AI Developer from Dhaka, Bangladesh specializing in AI Agents, LangGraph, LangChain, RAG, Machine Learning, and Deep Learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Subtle interactive spotlight -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Open Graph / Social Share Preview -->
-    <meta property="og:title" content="Md Sifat Hossen — Web &amp; AI Developer · AI Agents &amp; ML" />
-    <meta
-      property="og:description"
-      content="Team Leader at Team Zulfikar building CivicAudit AI, 64-District Dengue Forecasting, AgriLoan-Risk, and AI Agent pipelines."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-cover.jpg" />
-    <meta property="og:image:alt" content="Md Sifat Hossen — Web & AI Developer Portfolio" />
+  <!-- Intro veil -->
+  <div class="intro-veil" id="introVeil" aria-hidden="true">
+    <div class="intro-veil__inner">
+      <span class="intro-veil__name">Md Sifat Hossen</span>
+      <span class="intro-veil__index mono">@sifathossen369</span>
+    </div>
+  </div>
 
-    <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Md Sifat Hossen — Web &amp; AI Developer" />
-    <meta
-      name="twitter:description"
-      content="Python · React · TensorFlow · PyTorch · Scikit-learn · LangGraph · LangChain · CrewAI · RAG · Aspiring FDE"
-    />
-    <meta name="twitter:image" content="/og-cover.jpg" />
+  <!-- Floating Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#top" class="brand" aria-label="Md Sifat Hossen Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Md Sifat Hossen</span>
+      </a>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
+        <a href="#journey" data-i18n="nav.journey">Journey</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
 
-    <!-- Structured Data (Person) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Md Sifat Hossen",
-        "jobTitle": "Web & AI Developer",
-        "email": "mailto:sifathossen957@gmail.com",
-        "sameAs": [
-          "https://github.com/sifathossen369",
-          "https://www.linkedin.com/in/md-sifat-hossen-99465b398"
-        ],
-        "knowsAbout": [
-          "Python",
-          "JavaScript",
-          "React",
-          "Machine Learning",
-          "Deep Learning",
-          "TensorFlow",
-          "PyTorch",
-          "Scikit-learn",
-          "Retrieval-Augmented Generation",
-          "LangGraph",
-          "LangChain",
-          "Langflow",
-          "CrewAI"
-        ]
-      }
-    </script>
-  </head>
-  <body class="bg-[#E2E0D9] text-[#1E221B] antialiased selection:bg-[#D6DEC9] selection:text-[#1E221B]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      <div class="nav-actions">
+        <a href="assets/Md-Sifat-Hossen-CV.pdf" download="Md-Sifat-Hossen-CV.pdf" class="icon-pill mono" aria-label="Download CV">
+          CV ↓
+        </a>
+        <a href="https://github.com/sifathossen369" target="_blank" rel="noopener noreferrer" class="icon-pill mono" aria-label="GitHub Profile">
+          GH ↗
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#journey" data-i18n="nav.journey">Journey</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="mobile-drawer__meta mono">
+      <span>@sifathossen369</span>
+      <span id="mobileClock">--:-- BDT</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal-hero" style="--d: 0.05s">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Web &amp; AI Developer · Aspiring FDE</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner" style="--d: 0.14s" data-i18n="hero.title1">Building web &amp;</span></span>
+            <span class="line-mask"><span class="line-inner serif-italic" style="--d: 0.24s" data-i18n="hero.title2">AI systems for</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d: 0.34s" data-i18n="hero.title3">real-world problems.</span></span>
+          </h1>
+
+          <p class="hero-lead reveal-hero" style="--d: 0.44s" data-i18n="hero.lead">
+            I’m Md Sifat Hossen — a Web &amp; AI Developer from Bangladesh building AI Agents (LangGraph, LangChain, CrewAI &amp; RAG), Machine Learning &amp; Deep Learning tools, and clean modern web apps.
+          </p>
+
+          <div class="hero-actions reveal-hero" style="--d: 0.54s">
+            <a href="#work" class="btn btn-primary magnetic" data-i18n="hero.ctaWork">
+              <span>Explore Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="assets/Md-Sifat-Hossen-CV.pdf" download="Md-Sifat-Hossen-CV.pdf" class="btn btn-ghost magnetic" id="downloadCvBtn">
+              <span>Download CV</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </a>
+            <a href="https://github.com/sifathossen369" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+              <span>GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/md-sifat-hossen-99465b398" target="_blank" rel="noopener noreferrer" class="btn btn-ghost magnetic">
+              <span>LinkedIn</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-meta reveal-hero mono" style="--d: 0.64s">
+            <div>
+              <span class="meta-label" data-i18n="hero.metaLocationLabel">BASE</span>
+              <span class="meta-value" data-i18n="hero.metaLocationVal">Dhaka, Bangladesh</span>
+            </div>
+            <div>
+              <span class="meta-label" data-i18n="hero.metaTimeLabel">LOCAL TIME</span>
+              <span class="meta-value" id="localClock">--:--:-- BDT</span>
+            </div>
+            <div>
+              <span class="meta-label">GITHUB</span>
+              <span class="meta-value">@sifathossen369</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-hero" style="--d: 0.28s">
+          <div class="portrait-frame" id="portraitFrame">
+            <div class="portrait-image-wrap">
+              <img src="assets/portrait.jpg" alt="Black and white studio portrait of Md Sifat Hossen" class="portrait-img" />
+              <div class="portrait-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-caption mono">
+              <span>01 — PORTRAIT</span>
+              <span>MD SIFAT HOSSEN</span>
+            </div>
+          </div>
+          <div class="floating-note" aria-hidden="true">
+            <span class="mono note-tag" data-i18n="hero.noteTag">MINDSET</span>
+            <p data-i18n="hero.noteText">“First, solve the problem. Then, write the code.”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue mono" aria-hidden="true">
+        <span data-i18n="hero.scroll">SCROLL</span>
+        <span class="scroll-cue__line"></span>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow mono" data-i18n="work.eyebrow">01 / SELECTED WORK</span>
+            <h2 class="section-title">
+              <span data-i18n="work.title1">Real</span>
+              <span class="serif-italic" data-i18n="work.title2">projects</span>
+            </h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button class="filter-tab is-active" type="button" data-filter="all" data-i18n="work.filterAll">All</button>
+            <button class="filter-tab" type="button" data-filter="team" data-i18n="work.filterTeam">Team Zulfikar</button>
+            <button class="filter-tab" type="button" data-filter="ai" data-i18n="work.filterAi">AI &amp; ML</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Cards populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Philosophy Section -->
+    <section class="section section-tinted" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left reveal">
+            <span class="eyebrow mono" data-i18n="about.eyebrow">02 / ABOUT</span>
+            <h2 class="section-title">
+              <span data-i18n="about.title1">Turning data into</span><br />
+              <span class="serif-italic" data-i18n="about.title2">intelligent solutions.</span>
+            </h2>
+
+            <div class="learning-strip">
+              <span class="mono detail-label" data-i18n="about.learningTitle">CURRENTLY LEARNING</span>
+              <div class="learning-item">
+                <div class="learning-head">
+                  <span data-i18n="about.l1">Machine Learning</span>
+                  <span class="mono">70%</span>
+                </div>
+                <div class="learning-track"><div class="learning-fill" data-progress="70"></div></div>
+              </div>
+              <div class="learning-item">
+                <div class="learning-head">
+                  <span data-i18n="about.l2">Forward Deployed Engineering (FDE)</span>
+                  <span class="mono">60%</span>
+                </div>
+                <div class="learning-track"><div class="learning-fill" data-progress="60"></div></div>
+              </div>
+              <div class="learning-item">
+                <div class="learning-head">
+                  <span data-i18n="about.l3">AI Agents &amp; RAG</span>
+                  <span class="mono">55%</span>
+                </div>
+                <div class="learning-track"><div class="learning-fill" data-progress="55"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <p class="about-lead reveal" data-i18n="about.lead">
+              I’m Md Sifat Hossen, a Web &amp; AI Developer based in Dhaka, Bangladesh, passionate about building practical AI agents, Machine Learning pipelines, and responsive web applications.
+            </p>
+            <p class="about-body reveal" style="--delay: 0.08s" data-i18n="about.body">
+              As the Team Leader of Team Zulfikar, I focus on solving real-world problems through Data Science, Computer Vision, NLP, and modern frameworks like LangGraph, LangChain, Langflow, CrewAI, and RAG. My goal is to grow into a Forward Deployed Engineer (FDE).
+            </p>
+
+            <div class="pillars-grid">
+              <article class="pillar-card reveal" style="--delay: 0.1s">
+                <span class="mono pillar-num">01</span>
+                <h3 data-i18n="about.p1Title">AI Agents &amp; RAG</h3>
+                <p data-i18n="about.p1Desc">Designing autonomous agent workflows and retrieval pipelines using LangGraph, LangChain, Langflow, and CrewAI.</p>
+              </article>
+              <article class="pillar-card reveal" style="--delay: 0.18s">
+                <span class="mono pillar-num">02</span>
+                <h3 data-i18n="about.p2Title">ML &amp; Data Science</h3>
+                <p data-i18n="about.p2Desc">Exploring predictive modeling, Deep Learning, Computer Vision, and NLP with Python, scikit-learn, and PyTorch.</p>
+              </article>
+              <article class="pillar-card reveal" style="--delay: 0.26s">
+                <span class="mono pillar-num">03</span>
+                <h3 data-i18n="about.p3Title">Web Engineering</h3>
+                <p data-i18n="about.p3Desc">Crafting clean, responsive interfaces with React, TypeScript, JavaScript, and thoughtful motion.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><span class="marquee-sep">·</span>
+        <span>LangGraph</span><span class="marquee-sep">·</span>
+        <span>LangChain</span><span class="marquee-sep">·</span>
+        <span>CrewAI</span><span class="marquee-sep">·</span>
+        <span>RAG</span><span class="marquee-sep">·</span>
+        <span>PyTorch</span><span class="marquee-sep">·</span>
+        <span>TensorFlow</span><span class="marquee-sep">·</span>
+        <span>scikit-learn</span><span class="marquee-sep">·</span>
+        <span>React</span><span class="marquee-sep">·</span>
+        <span>TypeScript</span><span class="marquee-sep">·</span>
+        <span>JavaScript</span><span class="marquee-sep">·</span>
+        <span>Pandas</span><span class="marquee-sep">·</span>
+        <span>NumPy</span><span class="marquee-sep">·</span>
+        <!-- Duplicate for seamless loop -->
+        <span>Python</span><span class="marquee-sep">·</span>
+        <span>LangGraph</span><span class="marquee-sep">·</span>
+        <span>LangChain</span><span class="marquee-sep">·</span>
+        <span>CrewAI</span><span class="marquee-sep">·</span>
+        <span>RAG</span><span class="marquee-sep">·</span>
+        <span>PyTorch</span><span class="marquee-sep">·</span>
+        <span>TensorFlow</span><span class="marquee-sep">·</span>
+        <span>scikit-learn</span><span class="marquee-sep">·</span>
+        <span>React</span><span class="marquee-sep">·</span>
+        <span>TypeScript</span><span class="marquee-sep">·</span>
+        <span>JavaScript</span><span class="marquee-sep">·</span>
+        <span>Pandas</span><span class="marquee-sep">·</span>
+        <span>NumPy</span><span class="marquee-sep">·</span>
+      </div>
+    </div>
+
+    <!-- Tech Stack Section -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow mono" data-i18n="stack.eyebrow">03 / CAPABILITIES</span>
+            <h2 class="section-title">
+              <span data-i18n="stack.title1">Tools &amp;</span>
+              <span class="serif-italic" data-i18n="stack.title2">technologies</span>
+            </h2>
+          </div>
+          <p class="section-sub" data-i18n="stack.sub">
+            The core stack from my GitHub profile powering my AI agents, machine learning models, and web apps.
+          </p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-col reveal">
+            <div class="stack-col__head">
+              <span class="mono">01</span>
+              <h3 data-i18n="stack.c1Title">AI Agents &amp; Deep Learning</h3>
+            </div>
+            <ul class="stack-list">
+              <li><span>LangGraph &amp; LangChain</span><span class="mono">Agents</span></li>
+              <li><span>CrewAI &amp; Langflow</span><span class="mono">Orchestration</span></li>
+              <li><span>RAG Systems &amp; Vector Retrieval</span><span class="mono">RAG</span></li>
+              <li><span>TensorFlow &amp; PyTorch</span><span class="mono">Deep Learning</span></li>
+              <li><span>Computer Vision &amp; NLP</span><span class="mono">Focus</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-col reveal" style="--delay: 0.1s">
+            <div class="stack-col__head">
+              <span class="mono">02</span>
+              <h3 data-i18n="stack.c2Title">Data Science &amp; Python</h3>
+            </div>
+            <ul class="stack-list">
+              <li><span>Python</span><span class="mono">Core</span></li>
+              <li><span>scikit-learn</span><span class="mono">ML</span></li>
+              <li><span>Pandas &amp; NumPy</span><span class="mono">Data</span></li>
+              <li><span>Jupyter Notebook</span><span class="mono">Research</span></li>
+              <li><span>Data Visualization</span><span class="mono">Insights</span></li>
+            </ul>
+          </div>
+
+          <div class="stack-col reveal" style="--delay: 0.2s">
+            <div class="stack-col__head">
+              <span class="mono">03</span>
+              <h3 data-i18n="stack.c3Title">Web &amp; Developer Workflow</h3>
+            </div>
+            <ul class="stack-list">
+              <li><span>HTML5 &amp; CSS3</span><span class="mono">Markup</span></li>
+              <li><span>JavaScript &amp; TypeScript</span><span class="mono">Logic</span></li>
+              <li><span>React</span><span class="mono">UI</span></li>
+              <li><span>Git &amp; GitHub</span><span class="mono">Version Ctrl</span></li>
+              <li><span>VS Code</span><span class="mono">Environment</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journey / Organizations Timeline -->
+    <section class="section section-tinted" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow mono" data-i18n="journey.eyebrow">04 / ORGANIZATIONS &amp; JOURNEY</span>
+            <h2 class="section-title">
+              <span data-i18n="journey.title1">Teams &amp;</span>
+              <span class="serif-italic" data-i18n="journey.title2">milestones</span>
+            </h2>
+          </div>
+          <span class="mono demo-tag-inline" data-i18n="journey.achievements">ACHIEVEMENTS: PULL SHARK · YOLO</span>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-top">
+            <div>
+              <span class="eyebrow mono contact-eyebrow" data-i18n="contact.eyebrow">05 / GET IN TOUCH</span>
+              <h2 class="contact-title">
+                <span data-i18n="contact.title1">Let’s build intelligent</span><br />
+                <span class="serif-italic" data-i18n="contact.title2">solutions together.</span>
+              </h2>
+              <p class="contact-lead" data-i18n="contact.lead">
+                Open to collaborating on AI Agent systems, Machine Learning projects, web development, and Forward Deployed Engineering opportunities.
+              </p>
+
+              <div class="contact-quick">
+                <a href="#contactForm" id="whatsappDirectBtn" target="_blank" rel="noopener noreferrer" class="copy-email-btn magnetic">
+                  <span class="copy-email-text" data-i18n="contact.waDirect">Message on WhatsApp</span>
+                  <span class="copy-badge mono">WHATSAPP ↗</span>
+                </a>
+                <div class="contact-links-row">
+                  <a href="https://www.linkedin.com/in/md-sifat-hossen-99465b398" target="_blank" rel="noopener noreferrer" class="contact-link mono">
+                    LinkedIn ↗
+                  </a>
+                  <a href="https://github.com/sifathossen369" target="_blank" rel="noopener noreferrer" class="contact-link mono">
+                    github.com/sifathossen369 ↗
+                  </a>
+                  <a href="https://github.com/TeamZulfikar" target="_blank" rel="noopener noreferrer" class="contact-link mono">
+                    github.com/TeamZulfikar ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="nameInput" data-i18n="contact.nameLabel">Your Name</label>
+                <input id="nameInput" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="emailInput" data-i18n="contact.emailLabel">Email Address</label>
+                <input id="emailInput" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="msgInput" data-i18n="contact.msgLabel">Message</label>
+                <textarea id="msgInput" name="message" rows="4" placeholder="Tell me briefly about your idea or project..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-inverted magnetic" id="submitBtn">
+                <span data-i18n="contact.sendBtn">Send via WhatsApp</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+              <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Md Sifat Hossen</span>
+        <span class="footer-copy mono">© <span id="yearNow"></span> — Dhaka, Bangladesh</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="assets/Md-Sifat-Hossen-CV.pdf" download="Md-Sifat-Hossen-CV.pdf">Download CV ↓</a>
+        <a href="resume.html" target="_blank" rel="noopener noreferrer">View Resume</a>
+        <a href="https://github.com/sifathossen369" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/md-sifat-hossen-99465b398" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/TeamZulfikar" target="_blank" rel="noopener noreferrer">Team Zulfikar</a>
+        <a href="#top" data-i18n="footer.top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-visual" id="modalVisual"></div>
+      <div class="modal-content">
+        <div class="modal-meta mono">
+          <span id="modalYear">2026</span>
+          <span id="modalCategory">TEAM ZULFIKAR</span>
+        </div>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-details-grid">
+          <div>
+            <span class="mono detail-label" data-i18n="modal.highlights">KEY HIGHLIGHTS</span>
+            <ul class="modal-highlights" id="modalHighlights"></ul>
+          </div>
+          <div>
+            <span class="mono detail-label" data-i18n="modal.tech">TECH STACK</span>
+            <div class="tag-row" id="modalTags"></div>
+          </div>
+        </div>
+        <div class="modal-actions" id="modalActions">
+          <a href="#" id="modalRepoLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>View Repository</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <span class="mono modal-demo-note" id="modalOwnerNote">@sifathossen369</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating RAG Chatbot Bubble -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-panel" id="chatPanel" aria-hidden="true" role="dialog" aria-label="Sifat AI Assistant">
+      <div class="chat-header">
+        <div class="chat-header__info">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <div class="chat-title">Sifat’s RAG Assistant</div>
+            <div class="chat-sub mono">PORTFOLIO KNOWLEDGE · WHATSAPP</div>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" type="button" aria-label="Close assistant">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-quick-row" id="chatQuickRow">
+        <button type="button" class="chat-chip" data-prompt="Tell me about Sifat's projects">Projects</button>
+        <button type="button" class="chat-chip" data-prompt="What is Sifat's RAG & AI stack?">RAG &amp; AI</button>
+        <button type="button" class="chat-chip" data-prompt="Tell me about Team Zulfikar">Team Zulfikar</button>
+        <button type="button" class="chat-chip" data-prompt="Send a WhatsApp message">WhatsApp ↗</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about projects, RAG, or message WhatsApp..." autocomplete="off" />
+        <button type="submit" class="chat-send" aria-label="Send message">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <button class="chat-bubble magnetic" id="chatBubble" type="button" aria-label="Open portfolio assistant" aria-expanded="false">
+      <svg class="chat-bubble__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-bubble__label mono">ASK AI</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
