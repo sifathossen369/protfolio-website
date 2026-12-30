@@ -6,6 +6,7 @@
 const PORTFOLIO_DATA = {
   githubUrl: "https://github.com/sifathossen369",
   linkedinUrl: "https://www.linkedin.com/in/md-sifat-hossen-99465b398",
+  email: "sifathossen957@gmail.com",
   whatsappNumber: "8801878998648",
   handle: "@sifathossen369",
 
@@ -170,10 +171,11 @@ const RAG_KNOWLEDGE = [
   },
   {
     id: "whatsapp",
-    source: "RAG · Direct WhatsApp Connect",
-    keywords: ["whatsapp", "wa", "contact", "message", "chat", "call", "hire", "email", "reach", "connect"],
-    answer: "You can message Md Sifat Hossen directly on WhatsApp (+8801878998648) or connect via LinkedIn. Click below to open WhatsApp immediately, or type your message right here starting with \"whatsapp: your message\".",
+    source: "RAG · Direct Contact",
+    keywords: ["whatsapp", "wa", "contact", "message", "chat", "call", "hire", "email", "reach", "connect", "gmail"],
+    answer: "You can email Md Sifat Hossen at sifathossen957@gmail.com, connect on LinkedIn, or send a direct WhatsApp message (type \"whatsapp: your message\" here or use the button below).",
     links: [
+      { label: "Email ↗", url: "mailto:sifathossen957@gmail.com" },
       { label: "Open WhatsApp ↗", url: `https://wa.me/8801878998648?text=${encodeURIComponent("Hi Md Sifat Hossen, I visited your portfolio and would like to connect!")}` },
       { label: "LinkedIn ↗", url: "https://www.linkedin.com/in/md-sifat-hossen-99465b398" }
     ]
@@ -665,6 +667,28 @@ function initControls() {
     });
   });
 
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyBadge = document.getElementById("copyBadge");
+  copyBtn?.addEventListener("click", async () => {
+    const email = copyBtn.dataset.email || PORTFOLIO_DATA.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const tmp = document.createElement("textarea");
+      tmp.value = email;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand("copy");
+      tmp.remove();
+    }
+    if (copyBadge) {
+      copyBadge.textContent = "COPIED";
+      setTimeout(() => {
+        copyBadge.textContent = "COPY";
+      }, 2000);
+    }
+  });
+
   const waDirectBtn = document.getElementById("whatsappDirectBtn");
   const cleanWa = PORTFOLIO_DATA.whatsappNumber.replace(/\D/g, "");
   if (waDirectBtn && cleanWa.length >= 10) {
@@ -713,7 +737,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollEffects();
   initCursorAndPortrait();
   observeReveals();
-  observeLearningBars();
   updateClock();
   setInterval(updateClock, 1000);
 

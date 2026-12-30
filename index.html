@@ -112,16 +112,16 @@
 
           <div class="hero-meta reveal-hero mono" style="--d: 0.64s">
             <div>
-              <span class="meta-label" data-i18n="hero.metaLocationLabel">BASE</span>
-              <span class="meta-value" data-i18n="hero.metaLocationVal">Dhaka, Bangladesh</span>
+              <span class="meta-label">BASE</span>
+              <span class="meta-value">Dhaka, Bangladesh</span>
             </div>
             <div>
-              <span class="meta-label" data-i18n="hero.metaTimeLabel">LOCAL TIME</span>
+              <span class="meta-label">EMAIL</span>
+              <span class="meta-value">sifathossen957@gmail.com</span>
+            </div>
+            <div>
+              <span class="meta-label">LOCAL TIME</span>
               <span class="meta-value" id="localClock">--:--:-- BDT</span>
-            </div>
-            <div>
-              <span class="meta-label">GITHUB</span>
-              <span class="meta-value">@sifathossen369</span>
             </div>
           </div>
         </div>
@@ -187,28 +187,12 @@
             </h2>
 
             <div class="learning-strip">
-              <span class="mono detail-label" data-i18n="about.learningTitle">CURRENTLY LEARNING</span>
-              <div class="learning-item">
-                <div class="learning-head">
-                  <span data-i18n="about.l1">Machine Learning</span>
-                  <span class="mono">70%</span>
-                </div>
-                <div class="learning-track"><div class="learning-fill" data-progress="70"></div></div>
-              </div>
-              <div class="learning-item">
-                <div class="learning-head">
-                  <span data-i18n="about.l2">Forward Deployed Engineering (FDE)</span>
-                  <span class="mono">60%</span>
-                </div>
-                <div class="learning-track"><div class="learning-fill" data-progress="60"></div></div>
-              </div>
-              <div class="learning-item">
-                <div class="learning-head">
-                  <span data-i18n="about.l3">AI Agents &amp; RAG</span>
-                  <span class="mono">55%</span>
-                </div>
-                <div class="learning-track"><div class="learning-fill" data-progress="55"></div></div>
-              </div>
+              <span class="mono detail-label">CURRENT FOCUS</span>
+              <ul class="focus-list">
+                <li>AI Agents &amp; RAG Systems (LangGraph, LangChain, CrewAI)</li>
+                <li>Machine Learning &amp; Deep Learning (PyTorch, scikit-learn)</li>
+                <li>Forward Deployed Engineering (FDE)</li>
+              </ul>
             </div>
           </div>
 
@@ -373,11 +357,14 @@
               </p>
 
               <div class="contact-quick">
-                <a href="#contactForm" id="whatsappDirectBtn" target="_blank" rel="noopener noreferrer" class="copy-email-btn magnetic">
-                  <span class="copy-email-text" data-i18n="contact.waDirect">Message on WhatsApp</span>
-                  <span class="copy-badge mono">WHATSAPP ↗</span>
-                </a>
+                <button class="copy-email-btn magnetic" id="copyEmailBtn" type="button" data-email="sifathossen957@gmail.com">
+                  <span class="copy-email-text">sifathossen957@gmail.com</span>
+                  <span class="copy-badge mono" id="copyBadge">COPY</span>
+                </button>
                 <div class="contact-links-row">
+                  <a href="#contactForm" id="whatsappDirectBtn" target="_blank" rel="noopener noreferrer" class="contact-link mono">
+                    WhatsApp ↗
+                  </a>
                   <a href="https://www.linkedin.com/in/md-sifat-hossen-99465b398" target="_blank" rel="noopener noreferrer" class="contact-link mono">
                     LinkedIn ↗
                   </a>
@@ -424,6 +411,7 @@
         <span class="footer-copy mono">© <span id="yearNow"></span> — Dhaka, Bangladesh</span>
       </div>
       <div class="footer-links mono">
+        <a href="mailto:sifathossen957@gmail.com">Email</a>
         <a href="assets/Md-Sifat-Hossen-CV.pdf" download="Md-Sifat-Hossen-CV.pdf">Download CV ↓</a>
         <a href="resume.html" target="_blank" rel="noopener noreferrer">View Resume</a>
         <a href="https://github.com/sifathossen369" target="_blank" rel="noopener noreferrer">GitHub</a>
