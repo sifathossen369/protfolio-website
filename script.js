@@ -26,6 +26,7 @@ const PORTFOLIO_DATA = {
       ],
       tags: ["Python", "JavaScript", "AI Audit"],
       repos: [
+        { label: "Live Demo", url: "https://civic-audit.vercel.app/", live: true },
         { label: "Frontend Repo", url: "https://github.com/TeamZulfikar/CivicAudit-AI-Frontend" },
         { label: "Backend Repo", url: "https://github.com/TeamZulfikar/CivicAudit-AI-Backend" }
       ],
@@ -46,6 +47,7 @@ const PORTFOLIO_DATA = {
       ],
       tags: ["Python", "JavaScript", "64 Districts"],
       repos: [
+        { label: "Live Demo", url: "https://dengue-prediction.vercel.app/", live: true },
         { label: "Frontend Repo", url: "https://github.com/TeamZulfikar/Dengue-prediction-client" },
         { label: "Backend Repo", url: "https://github.com/TeamZulfikar/Dengue-prediction-server" }
       ],
@@ -117,9 +119,10 @@ const RAG_KNOWLEDGE = [
   {
     id: "civicaudit",
     source: "RAG · CivicAudit AI",
-    keywords: ["civic", "audit", "civicaudit", "procurement"],
-    answer: "CivicAudit AI is an AI public-procurement audit platform built under Team Zulfikar, split into a JavaScript frontend (CivicAudit-AI-Frontend) and a Python AI backend (CivicAudit-AI-Backend) with 3 merged PRs.",
+    keywords: ["civic", "audit", "civicaudit", "procurement", "live", "demo"],
+    answer: "CivicAudit AI is a live AI public-procurement audit platform (civic-audit.vercel.app) built under Team Zulfikar, split into a JavaScript frontend (CivicAudit-AI-Frontend) and a Python AI backend (CivicAudit-AI-Backend).",
     links: [
+      { label: "Live Demo ↗", url: "https://civic-audit.vercel.app/" },
       { label: "Frontend Repo ↗", url: "https://github.com/TeamZulfikar/CivicAudit-AI-Frontend" },
       { label: "Backend Repo ↗", url: "https://github.com/TeamZulfikar/CivicAudit-AI-Backend" }
     ]
@@ -128,8 +131,9 @@ const RAG_KNOWLEDGE = [
     id: "dengue",
     source: "RAG · Dengue Prediction",
     keywords: ["dengue", "district", "64", "prediction", "health"],
-    answer: "Dengue Prediction (64 Districts) is a full-stack ML application for Bangladesh, combining a JavaScript web client (Dengue-prediction-client) with a Python prediction API server (Dengue-prediction-server).",
+    answer: "Dengue Prediction (64 Districts) is a live full-stack ML application for Bangladesh (dengue-prediction.vercel.app), combining a JavaScript web client (Dengue-prediction-client) with a Python prediction API server (Dengue-prediction-server).",
     links: [
+      { label: "Live Demo ↗", url: "https://dengue-prediction.vercel.app/" },
       { label: "Frontend Repo ↗", url: "https://github.com/TeamZulfikar/Dengue-prediction-client" },
       { label: "Backend Repo ↗", url: "https://github.com/TeamZulfikar/Dengue-prediction-server" }
     ]
@@ -277,7 +281,8 @@ function renderProjects() {
           <p class="project-desc">${p.summary}</p>
           <div class="project-repos">
             ${p.repos.map((r) => `
-              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="repo-pill" onclick="event.stopPropagation()">
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="repo-pill ${r.live ? "repo-pill--live" : ""}" onclick="event.stopPropagation()">
+                ${r.live ? '<span class="live-dot" aria-hidden="true"></span>' : ""}
                 <span>${r.label}</span>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
               </a>`).join("")}

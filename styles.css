@@ -1204,6 +1204,24 @@ html[lang="bn"] .section-title {
   transform: translateY(-1px);
 }
 
+.repo-pill--live {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.repo-pill--live:hover {
+  opacity: 0.9;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16a34a;
+  display: inline-block;
+}
+
 .modal-repo-buttons {
   display: flex;
   flex-wrap: wrap;
